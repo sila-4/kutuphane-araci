@@ -1,0 +1,20 @@
+{
+    "tarih": "2026-12-04",
+    "uye_sayisi": 4,
+    "kitap_sayisi": 4,
+    "odunc_sayisi": 4,
+    "gecikenler": [
+        {
+            "uye_id": "U01",
+            "kitap_id": "K01",
+            "gecikme_gunu": 19,
+            "ceza": "47.50"
+        },
+        {
+            "uye_id": "U04",
+            "kitap_id": "K04",
+            "gecikme_gunu": 5,
+            "ceza": "12.50"
+        }
+    ]
+}
