@@ -45,6 +45,7 @@ def menu_goster() -> None:
     print("5 - Uye cezasini sorgula")
     print("6 - Metin raporu olustur")
     print("7 - JSON raporu olustur")
+    print("8 - Kitap adına göre ara")
     print("0 - Cikis")
     print("================================")
 
@@ -62,6 +63,28 @@ def kitaplari_goster(kitaplar) -> None:
     for kitap in kitaplar:
         print(kitap.kitap_id, "-", kitap.kitap_bilgisi())
 
+
+def kitap_ara(kitaplar: list, aranan: str) -> None:
+    """Kitap adında aranan kelimeyi içeren kitapları bulur."""
+
+    bulunanlar = []
+
+    for kitap in kitaplar:
+        if aranan.casefold() in kitap.ad.casefold():
+            bulunanlar.append(kitap)
+
+    if not bulunanlar:
+        print("Aradiginiz kitap bulunamadi.")
+        return
+
+    print("\nBulunan kitaplar:")
+
+    for kitap in bulunanlar:
+        print(
+            f"{kitap.kitap_id} - "
+            f"{kitap.ad} - "
+            f"{kitap.yazar}"
+        )
 
 def oduncleri_goster(oduncler) -> None:
     """Ödünç kayıtlarını ekrana yazdırır."""
@@ -136,6 +159,7 @@ def menu_calistir() -> None:
                 )
                 print(f"Toplam ceza: {ceza:.2f} TL")
 
+      
         elif secim == "6":
             rapor = metin_raporu_olustur(
                 uyeler, kitaplar, oduncler, date.today()
@@ -158,12 +182,20 @@ def menu_calistir() -> None:
                     date.today(),
                     Path("rapor.json")
                 )
-                print("JSON raporu rapor.json dosyasina kaydedildi.")
+                print("JSON raporu kaydedildi.")
             except OSError as hata:
                 print(f"JSON raporu kaydedilemedi: {hata}")
 
+        elif secim == "8":
+            aranan = input("Aranacak kitap adini girin: ").strip()
+
+            if not aranan:
+                print("Arama kelimesi bos olamaz.")
+            else:
+                kitap_ara(kitaplar, aranan)
+
         elif secim == "0":
-            print("Programdan cikiliyor. Gorusmek uzere!")
+            print("Programdan cikiliyor.")
             break
 
         else:
